@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrepBits | AI DSA Mentor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">PB</div>
+        <div>
+          <h1>PrepBits</h1>
+          <p>AI DSA mentor</p>
+        </div>
+      </div>
+      <nav>
+        <button class="nav active" data-view="dashboard">Command Center</button>
+        <button class="nav" data-view="planner">Daily Plan</button>
+        <button class="nav" data-view="tutor">Tutor</button>
+        <button class="nav" data-view="reviewer">Code Review</button>
+        <button class="nav" data-view="quizzer">Mock Interview</button>
+        <button class="nav" data-view="memory">Memory</button>
+      </nav>
+      <div class="sidebar-card">
+        <span class="eyebrow">Local first</span>
+        <p>Works without paid APIs. Add Ollama, Gemini, or Claude API keys when ready.</p>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Personal agent system</p>
+          <h2 id="view-title">Command Center</h2>
+        </div>
+        <div class="status" id="provider-status">checking provider...</div>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">Built for serious DSA prep</p>
+            <h3>Your senior coding mentor, memory system, and mock interviewer in one local app.</h3>
+            <p>PrepBits tracks weak topics, schedules reviews with SM-2, explains patterns, reviews code, and drills you like an interviewer.</p>
+          </div>
+          <button class="primary" id="start-plan">Generate today&apos;s plan</button>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <div class="grid two">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Topic Mastery</h3>
+              <span>solved / total</span>
+            </div>
+            <div id="topics"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Weak Signals</h3>
+              <span>what to fix next</span>
+            </div>
+            <div id="weak-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="planner" class="view">
+        <div class="grid planner-grid">
+          <section class="panel">
+            <h3>Generate Plan</h3>
+            <label>Minutes <input id="plan-minutes" type="number" value="90" min="20" max="240" /></label>
+            <label>Intensity
+              <select id="plan-intensity">
+                <option>balanced</option>
+                <option>calm</option>
+                <option>aggressive</option>
+              </select>
+            </label>
+            <button class="primary" id="plan-button">Build my day</button>
+          </section>
+          <section class="panel output">
+            <div class="panel-head"><h3>Today&apos;s Plan</h3><span id="plan-provider"></span></div>
+            <div id="plan-output" class="prose muted">No plan generated yet.</div>
+          </section>
+        </div>
+      </section>
+
+      <section id="tutor" class="view">
+        <div class="grid two">
+          <section class="panel">
+            <h3>Ask Tutor</h3>
+            <label>Problem <select id="tutor-problem"></select></label>
+            <textarea id="tutor-question" placeholder="Explain monotonic stack for Largest Rectangle, but don't give code yet."></textarea>
+            <button class="primary" id="tutor-button">Ask PrepBits</button>
+          </section>
+          <section class="panel output">
+            <div class="panel-head"><h3>Answer</h3><span id="tutor-provider"></span></div>
+            <div id="tutor-output" class="prose muted">Ask a question to begin.</div>
+          </section>
+        </div>
+      </section>
+
+      <section id="reviewer" class="view">
+        <div class="grid two">
+          <section class="panel">
+            <h3>Code Review</h3>
+            <label>Problem <select id="review-problem"></select></label>
+            <label>Language <input id="review-language" value="python" /></label>
+            <textarea id="review-code" class="codebox" placeholder="Paste your solution here..."></textarea>
+            <button class="primary" id="review-button">Review like interviewer</button>
+          </section>
+          <section class="panel output">
+            <div class="panel-head"><h3>Reviewer Agent</h3><span id="review-provider"></span></div>
+            <div id="review-output" class="prose muted">Paste code to get feedback.</div>
+          </section>
+        </div>
+      </section>
+
+      <section id="quizzer" class="view">
+        <div class="grid two">
+          <section class="panel">
+            <h3>Mock Interview</h3>
+            <label>Topic <select id="quiz-topic"></select></label>
+            <label>Level
+              <select id="quiz-level">
+                <option>Medium</option>
+                <option>Easy</option>
+                <option>Hard</option>
+              </select>
+            </label>
+            <button class="primary" id="quiz-button">Start drill</button>
+          </section>
+          <section class="panel output">
+            <div class="panel-head"><h3>Quizzer Agent</h3><span id="quiz-provider"></span></div>
+            <div id="quiz-output" class="prose muted">Start a drill when ready.</div>
+          </section>
+        </div>
+      </section>
+
+      <section id="memory" class="view">
+        <div class="grid two">
+          <section class="panel">
+            <h3>Problem Log</h3>
+            <div id="problem-table"></div>
+          </section>
+          <section class="panel">
+            <h3>Mark Attempt</h3>
+            <label>Problem <select id="attempt-problem"></select></label>
+            <label>Quality 0-5 <input id="attempt-quality" type="number" value="4" min="0" max="5" /></label>
+            <textarea id="attempt-notes" placeholder="What went wrong? Missing edge case, invariant unclear, DP state confusion..."></textarea>
+            <button class="primary" id="attempt-button">Save memory</button>
+            <div id="attempt-output" class="prose muted"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js?v=2"></script>
+  </body>
+</html>
